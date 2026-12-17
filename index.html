@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boulangerie el nema — Vente de pain</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🥖</div>
+        <div>
+          <h1>Boulangerie du Coin</h1>
+          <p class="muted">Pain frais • Commande en ligne</p>
+        </div>
+      </div>
+      <button class="cart-btn" id="cartBtn">
+        Panier (<span id="cartCount">0</span>)
+      </button>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <h2>Choisissez votre pain</h2>
+          <p class="muted">
+            Baguettes, pain au levain, pains spéciaux… livrez ou retirez.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#catalogue">Voir le catalogue</a>
+            <a class="btn secondary" href="#commander">Commander</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Ouverture</h3>
+          <p class="muted">Lun–Sam : 07:00–19:00</p>
+          <p class="muted">Dim : 08:00–13:00</p>
+        </div>
+      </section>
+
+      <section id="catalogue">
+        <h3 class="section-title">Catalogue</h3>
+
+        <div class="grid" id="products"></div>
+      </section>
+
+      <section id="commander" class="order">
+        <h3>Commander</h3>
+        <p class="muted">
+          Une fois votre panier prêt, cliquez sur “Valider la commande”.
+        </p>
+
+        <div class="form-row">
+          <label
+            >Nom
+            <input type="text" id="name" placeholder="Ex: Amina" />
+          </label>
+          <label
+            >Téléphone
+            <input type="tel" id="phone" placeholder="Ex: 06..." />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label
+            >Adresse (pour livraison)
+            <input type="text" id="address" placeholder="Rue, ville..." />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <input type="radio" name="delivery" value="retrait" checked />
+            Retrait en boutique
+          </label>
+          <label>
+            <input type="radio" name="delivery" value="livraison" />
+            Livraison
+          </label>
+        </div>
+
+        <div class="summary">
+          <p class="muted">Total :</p>
+          <div class="total-line"><span id="total">0.00</span> €</div>
+        </div>
+
+        <button class="btn" id="checkoutBtn">Valider la commande</button>
+        <p class="muted" id="msg" style="margin-top: 10px"></p>
+      </section>
+    </main>
+
+    <!-- Modal panier -->
+    <div class="modal" id="cartModal" aria-hidden="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Votre panier</h3>
+          <button class="close" id="closeCart">✕</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="modal-footer">
+          <div class="cart-total">
+            Total: <strong><span id="cartTotal">0.00</span> €</strong>
+          </div>
+          <button class="btn secondary" id="clearCart">Vider</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
